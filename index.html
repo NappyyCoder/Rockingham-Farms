@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rockingham Farm and Vineyard</title>
+    <!-- Link to CSS using Vite's import system -->
+    <link rel="stylesheet" href="./src/styles.css">
+    <!-- Add Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Add scroll class to nav
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <header>
+        <div class="video-container">
+            <video autoplay muted loop id="header-video">
+                <source src="./public/videos/vineyard-video.mp4" type="video/mp4">
+                <!-- Fallback background image if video doesn't load -->
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <nav>
+            <div class="logo">
+                <a href="#">
+                    <img src="/images/nav-logo.svg" alt="Rockingham Farm & Vineyard" class="nav-logo">
+                </a>
+            </div>
+            <ul>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#wines" class="nav-link">Our Wines</a></li>
+                <li><a href="#visit" class="nav-link">Visit Us</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+        <div class="overlay"></div>
+        <div class="hero">
+            <h1>Rockingham Farm and Vineyard</h1>
+            <p>Exceptional wines from our family to yours since 1985</p>
+            <a href="#visit" class="btn">Plan Your Visit</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="reveal reveal-up">Our Story</h2>
+                <div class="about-content">
+                    <div class="about-text reveal reveal-right">
+                        <p class="lead">For over three generations, the Rockingham family has been crafting premium
+                            wines that capture the essence of our unique terroir.</p>
+                        <p>Established in 1985 by James and Elizabeth Rockingham, our 50-acre estate is nestled in the
+                            rolling hills where the unique microclimate creates perfect conditions for our grapes. What
+                            began as a passion project has grown into one of the region's most respected vineyards.</p>
+                        <p>Today, the second and third generations of Rockinghams continue the family tradition,
+                            blending time-honored techniques with innovative approaches to winemaking.</p>
+                        <div class="values">
+                            <div class="value-item">
+                                <i class="fas fa-leaf"></i>
+                                <h3>Sustainable</h3>
+                                <p>We're committed to sustainable farming practices that protect our land for future
+                                    generations.</p>
+                            </div>
+                            <div class="value-item">
+                                <i class="fas fa-wine-glass-alt"></i>
+                                <h3>Artisanal</h3>
+                                <p>Each bottle represents our dedication to small-batch, handcrafted winemaking.</p>
+                            </div>
+                            <div class="value-item">
+                                <i class="fas fa-heart"></i>
+                                <h3>Family-Owned</h3>
+                                <p>Our family's passion and values are reflected in every aspect of our vineyard.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image reveal">
+                        <img src="./public/images/vineyard-family.jpg" alt="Rockingham family in the vineyard">
+                        <div class="image-caption">The Rockingham family tending to their vines, 2023</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Wine Section -->
+        <section id="featured" class="section featured-section">
+            <div class="container">
+                <div class="featured-wine">
+                    <div class="featured-image reveal reveal-right">
+                        <img src="./public/images/featured-wine.jpg" alt="Featured wine bottle">
+                    </div>
+                    <div class="featured-content reveal">
+                        <span class="tag">New Release</span>
+                        <h2>2023 Reserve Cabernet Sauvignon</h2>
+                        <p class="wine-description">Our flagship wine showcases the best of this year's harvest. Rich
+                            and complex with notes of blackberry, dark chocolate, and subtle oak, this Cabernet
+                            Sauvignon represents the pinnacle of our winemaking craft.</p>
+                        <div class="wine-details">
+                            <div class="detail">
+                                <span>Varietal</span>
+                                <p>100% Cabernet Sauvignon</p>
+                            </div>
+                            <div class="detail">
+                                <span>Aging</span>
+                                <p>18 months in French oak</p>
+                            </div>
+                            <div class="detail">
+                                <span>Alcohol</span>
+                                <p>14.2% by volume</p>
+                            </div>
+                        </div>
+                        <a href="#wines" class="btn">Explore Our Wines</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wine Collection Section -->
+        <section id="wines" class="section wine-section">
+            <div class="container">
+                <h2>Our Award-Winning Wines</h2>
+                <div class="wine-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="red">Red Wines</button>
+                    <button class="filter-btn" data-filter="white">White Wines</button>
+                    <button class="filter-btn" data-filter="sparkling">Sparkling</button>
+                </div>
+                <div class="wine-grid">
+                    <div class="wine-card reveal" data-category="red">
+                        <img src="./public/images/cabernet.jpg" alt="Cabernet Sauvignon">
+                        <div class="wine-info">
+                            <h3>Estate Cabernet Sauvignon</h3>
+                            <p>Rich and full-bodied with notes of blackberry and oak</p>
+                            <span class="wine-price">$45</span>
+                        </div>
+                    </div>
+                    <div class="wine-card reveal" data-category="red">
+                        <img src="./public/images/merlot.jpg" alt="Merlot">
+                        <div class="wine-info">
+                            <h3>Hillside Merlot</h3>
+                            <p>Smooth with hints of cherry, plum, and vanilla</p>
+                            <span class="wine-price">$38</span>
+                        </div>
+                    </div>
+                    <div class="wine-card reveal" data-category="white">
+                        <img src="./public/images/chardonnay.jpg" alt="Chardonnay">
+                        <div class="wine-info">
+                            <h3>Reserve Chardonnay</h3>
+                            <p>Crisp and balanced with notes of apple and toasted oak</p>
+                            <span class="wine-price">$32</span>
+                        </div>
+                    </div>
+                    <div class="wine-card reveal" data-category="white">
+                        <img src="./public/images/sauvignon-blanc.jpg" alt="Sauvignon Blanc">
+                        <div class="wine-info">
+                            <h3>Sauvignon Blanc</h3>
+                            <p>Bright and refreshing with citrus and tropical fruit flavors</p>
+                            <span class="wine-price">$28</span>
+                        </div>
+                    </div>
+                    <div class="wine-card reveal" data-category="sparkling">
+                        <img src="./public/images/sparkling.jpg" alt="Sparkling Wine">
+                        <div class="wine-info">
+                            <h3>Celebration Brut</h3>
+                            <p>Elegant bubbles with notes of green apple and brioche</p>
+                            <span class="wine-price">$48</span>
+                        </div>
+                    </div>
+                    <div class="wine-card reveal" data-category="red">
+                        <img src="./public/images/pinot-noir.jpg" alt="Pinot Noir">
+                        <div class="wine-info">
+                            <h3>Valley Pinot Noir</h3>
+                            <p>Silky texture with raspberry and earthy undertones</p>
+                            <span class="wine-price">$42</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visit Section -->
+        <section id="visit" class="section visit-section">
+            <div class="container">
+                <h2>Visit Rockingham</h2>
+                <div class="visit-info">
+                    <div class="visit-card reveal reveal-right">
+                        <i class="fas fa-clock"></i>
+                        <h3>Tasting Room Hours</h3>
+                        <p>Thursday - Sunday: 11am - 5pm</p>
+                        <p>Reservations recommended for groups of 6 or more</p>
+                        <p class="price">Tasting Flight: $25 per person</p>
+                    </div>
+                    <div class="visit-card reveal">
+                        <i class="fas fa-walking"></i>
+                        <h3>Vineyard Tours</h3>
+                        <p>Join us for a guided tour of our vineyard and winery</p>
+                        <p>Saturday & Sunday at 1pm</p>
+                        <p class="price">Tour & Tasting: $40 per person</p>
+                        <a href="#" class="btn">Book a Tour</a>
+                    </div>
+                    <div class="visit-card reveal reveal-right">
+                        <i class="fas fa-utensils"></i>
+                        <h3>Wine & Food Pairing</h3>
+                        <p>Experience our wines paired with seasonal local cuisine</p>
+                        <p>Friday - Sunday by reservation only</p>
+                        <p class="price">Pairing Experience: $65 per person</p>
+                        <a href="#" class="btn">Reserve a Pairing</a>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <h3>Find Us</h3>
+                    <div class="map">
+                        <!-- Placeholder for map - would be replaced with actual map embed -->
+                        <img src="./public/images/map.jpg" alt="Map to Rockingham Vineyard">
+                    </div>
+                    <div class="address">
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Vineyard Lane, Rockingham, CA 95000</p>
+                        <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="section events-section">
+            <div class="container">
+                <h2>Upcoming Events</h2>
+                <div class="events-list">
+                    <div class="event-card reveal reveal-up">
+                        <div class="event-date">
+                            <span class="month">JUN</span>
+                            <span class="day">24</span>
+                        </div>
+                        <div class="event-details">
+                            <h3>Summer Solstice Celebration</h3>
+                            <p>Join us for an evening of wine, food, and live music as we celebrate the longest day of
+                                the year.</p>
+                            <p><i class="far fa-clock"></i> 5:00 PM - 9:00 PM</p>
+                            <a href="#" class="btn btn-small">Get Tickets</a>
+                        </div>
+                    </div>
+                    <div class="event-card reveal reveal-up">
+                        <div class="event-date">
+                            <span class="month">JUL</span>
+                            <span class="day">15</span>
+                        </div>
+                        <div class="event-details">
+                            <h3>Winemaker's Dinner</h3>
+                            <p>A five-course meal paired with our finest wines, hosted by our head winemaker.</p>
+                            <p><i class="far fa-clock"></i> 6:30 PM - 9:30 PM</p>
+                            <a href="#" class="btn btn-small">Get Tickets</a>
+                        </div>
+                    </div>
+                    <div class="event-card reveal reveal-up">
+                        <div class="event-date">
+                            <span class="month">AUG</span>
+                            <span class="day">5</span>
+                        </div>
+                        <div class="event-details">
+                            <h3>Harvest Festival</h3>
+                            <p>Celebrate the beginning of harvest season with special tastings, vineyard tours, and
+                                local artisans.</p>
+                            <p><i class="far fa-clock"></i> 11:00 AM - 4:00 PM</p>
+                            <a href="#" class="btn btn-small">Get Tickets</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section testimonials-section">
+            <div class="container">
+                <h2>What Our Visitors Say</h2>
+                <div class="testimonials">
+                    <div class="testimonial reveal reveal-up">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"The tour was informative and engaging, and the wines were exceptional. A must-visit for any
+                            wine enthusiast!"</p>
+                        <div class="testimonial-author">
+                            <span>Sarah M.</span>
+                            <span class="source">TripAdvisor</span>
+                        </div>
+                    </div>
+                    <div class="testimonial reveal reveal-up">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Beautiful setting, friendly staff, and some of the best Cabernet I've ever tasted. We joined
+                            the wine club on the spot!"</p>
+                        <div class="testimonial-author">
+                            <span>James T.</span>
+                            <span class="source">Google Reviews</span>
+                        </div>
+                    </div>
+                    <div class="testimonial reveal reveal-up">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"The wine and food pairing experience was incredible. Each pairing was thoughtfully explained
+                            and absolutely delicious."</p>
+                        <div class="testimonial-author">
+                            <span>Emily R.</span>
+                            <span class="source">Yelp</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="section newsletter-section">
+            <div class="container">
+                <div class="newsletter-content">
+                    <h2>Join Our Wine Club</h2>
+                    <p>Subscribe to receive exclusive offers, event invitations, and quarterly shipments of our finest
+                        wines.</p>
+                    <form class="newsletter-form">
+                        <input type="text" placeholder="Name">
+                        <input type="email" placeholder="Email Address">
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">Rockingham Farm & Vineyard</div>
+                    <p>123 Vineyard Lane</p>
+                    <p>Rockingham, CA 95000</p>
+                    <p>Phone: (555) 123-4567</p>
+                    <p>Email: info@rockinghamvineyard.com</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#wines">Our Wines</a></li>
+                        <li><a href="#visit">Visit</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#">Wine Club</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>Connect With Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Rockingham Farm and Vineyard. All rights reserved.</p>
+                <p>Please drink responsibly.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add JavaScript entry point -->
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
